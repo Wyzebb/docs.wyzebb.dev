@@ -33,7 +33,7 @@ softdepend:
 
 ## Methods
 
-The methods are in `me.wyzebb.playerviewdistancecontroller.api.PVDC`.
+The methods are in `dev.wyzebb.playerviewdistancecontroller.api.PVDC`.
 
 ```java
 // From saved data and permissions, without AFK, client settings or performance modes
@@ -55,7 +55,7 @@ Call them on the thread that owns the player. On Paper that is the main thread, 
 
 ## Events
 
-The events are in `me.wyzebb.playerviewdistancecontroller.events`. They are sent after the change, so they can't be cancelled.
+The events are in `dev.wyzebb.playerviewdistancecontroller.events`. They are sent after the change, so they can't be cancelled.
 
 | Event | When it happens |
 | --- | --- |
