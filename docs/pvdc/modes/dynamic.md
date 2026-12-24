@@ -60,5 +60,5 @@ mspt:
 To tell players when their view distance goes down, turn on `msg-on-dynamic-mode` in [`config.yml`](../config/config.yml.md).
 
 :::note[Folia]
-Folia ticks each region separately and may not have an MSPT for the whole server. If it doesn't, dynamic mode won't take any chunks away.
+Folia runs each region of the world separately, so PVDC uses the MSPT of the region each player is in. Only players in a struggling region have their view distance lowered.
 :::
