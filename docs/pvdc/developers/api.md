@@ -4,21 +4,16 @@ sidebar_position: 1
 
 # API and Events
 
-PVDC has a small API for reading and updating view distances, and events for reacting to changes.
+PVDC has a small API for reading and updating view distances, and events for reacting to changes. See the [Javadocs](https://javadoc.io/doc/dev.wyzebb/PlayerViewDistanceController) for every method and event.
 
 ## Add PVDC to your project
 
-You can get PVDC from Modrinth's Maven repository. Change the version to the one you want from the [versions page](https://modrinth.com/plugin/pvdc/versions).
+PVDC is on [Maven Central](https://central.sonatype.com/artifact/dev.wyzebb/PlayerViewDistanceController), so you don't need to add a repository for it. Your project also needs the Paper API.
 
 ```xml title="pom.xml"
-<repository>
-    <id>modrinth</id>
-    <url>https://api.modrinth.com/maven</url>
-</repository>
-
 <dependency>
-    <groupId>maven.modrinth</groupId>
-    <artifactId>pvdc</artifactId>
+    <groupId>dev.wyzebb</groupId>
+    <artifactId>PlayerViewDistanceController</artifactId>
     <version>3.0.0</version>
     <scope>provided</scope>
 </dependency>
