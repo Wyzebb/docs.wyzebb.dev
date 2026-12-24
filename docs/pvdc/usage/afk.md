@@ -39,6 +39,7 @@ afk-spectators: true
 
 # Give AFK players a view distance of 0 instead of using afk-chunks
 # Caution: setting to true may cause unexpected glitches
+# Older server versions such as 1.20.6 don't support this, so afk-chunks is used on them instead
 afk-void-world: false
 ```
 
@@ -55,6 +56,8 @@ Players start AFK when they join and get their normal view distance once they mo
 ### `afk-void-world`
 
 AFK players aren't sent any chunks, so the world looks empty to them. The server still keeps 2 chunks loaded around each player, which is the lowest it supports. This can cause visual glitches, so test it first.
+
+Older versions of Paper, such as 1.20.6, always send at least 2 chunks. On those, PVDC uses `afk-chunks` instead and says so in the console.
 
 ## Messages
 
