@@ -1,0 +1,9 @@
+{
+    "redirects": [
+        { "source": "/docs/category/:path*", "destination": "/docs/pvdc/category/:path*", "permanent": false },
+        { "source": "/docs/pvdc/config/players", "destination": "/docs/pvdc/config/storage", "permanent": false },
+        { "source": "/docs/pvdc/faqs/reload_cmd", "destination": "/docs/pvdc/usage/commands", "permanent": false },
+        { "source": "/docs/pvdc/migrating/x.x", "destination": "/docs/pvdc/migrating/from-2", "permanent": false },
+        { "source": "/docs/pvdc/migrating/:version(1\\.0\\.0|1\\.3\\.0|1\\.8\\.0)", "destination": "/docs/pvdc/2.x.x/migrating/:version", "permanent": false }
+    ]
+}

@@ -4,16 +4,17 @@ sidebar_position: 999
 
 # Support PVDC
 
-If you like this plugin, you can support me by **[sponsoring me on GitHub Sponsors](https://github.com/sponsors/Wyzebb)**. You can also **[donate on Ko-Fi](https://ko-fi.com/wyzebb)**.
+PVDC is free. If you like it and want to support its development, you can:
 
-You can also support the plugin through feedback and engaging with the community. **[Join our Discord server](https://discord.gg/akbd8EPSgr)**!
+- [Sponsor me on GitHub](https://github.com/sponsors/Wyzebb)
+- [Donate on Ko-fi](https://ko-fi.com/wyzebb)
+- [Join the Discord server](https://discord.gg/akbd8EPSgr) to give feedback, suggest features or help others
+- Report bugs on [GitHub](https://github.com/Wyzebb/PlayerViewDistanceController/issues)
 
-I really appreciate any support you can give as it supports the growth of my plugins and allows me to do more cool things!
+I really appreciate any support, as it lets me spend more time on my plugins!
 
-### Goals
+## Goals
 
-- I am looking to partner with PebbleHost eventually as they offer great prices for an even better service! I use their servers for hosting my servers and test server and it would be cool to partner with them in the future!
+I host my servers and test server with PebbleHost, and I'd like to partner with them in the future. To be eligible, PVDC needs to reach 50k downloads, so every download helps!
 
-- To become eligible, PVDC needs to reach 50k downloads, so I truly appreciate every download. Let's keep growing!
-
-Currently, I have an [affiliate link with PebbleHost](https://billing.pebblehost.com/aff.php?aff=4366), which is what I will use to pledge my support to them for now. I genuinely recommend them and if you buy a server, consider buying from this link. Thanks :smile:
+Until then, I have a [PebbleHost affiliate link](https://billing.pebblehost.com/aff.php?aff=4366). I genuinely recommend them, and buying a server through this link supports me. Thanks :smile:

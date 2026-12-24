@@ -1,17 +1,40 @@
+---
+sidebar_position: 1
+---
+
 # Main Config
 
-Formatting codes: https://minecraft.wiki/w/Calculators/Formatting_code_editor
+`config.yml` contains the general settings. Run `/pvdc reload` after changing it. Only the [storage settings](./storage.md) need a restart.
 
-```yaml title="/PlayerViewDistanceController/config.yml"
-language: "en_US"
+## Settings to know about
 
-# These are prefixes added to the start of every PVDC message
-colour: "§e§l(!) §e"
-error-colour: "§c§l(!) §c"
-success-colour: "§a§l(!) §a"
+- **`default-distance`** only applies to players who haven't chosen a view distance. Use `max-distance` to limit everyone.
+- **`sync-simulation-distance`** also changes how far away mobs, crops and redstone work. See [Simulation Distance](../faqs/sim_distance.md).
+- **`use-client-view-distance`** stops the server loading chunks that a player's own video settings hide. Worth turning on if you have a high maximum.
+- **`world-change-recalculate-view`** is needed if your LuckPerms limits are different in each world. See [Per-World View Distances](../usage/per-world.md).
+- **`list-offline-players`** can suggest a very long list if many players have joined your server.
+
+## Colours and prefix
+
+`prefix` is added to the start of every message, and is shown in the colour of that type of message. Set it to `""` to remove it.
+
+Colours use `§` codes such as `§a`. The [Minecraft Wiki](https://minecraft.wiki/w/Formatting_codes) lists them all.
+
+## Default file
+
+```yaml title="plugins/PlayerViewDistanceController/config.yml"
+# Prefixes and colours added to every PVDC message
+prefix: "§l(!)"
+info-color: "§e"
+success-color: "§a"
+error-color: "§c"
 
 # Whether setting view distance also sets simulation distance
 sync-simulation-distance: true
+
+# Use the client's own view distance setting when it is lower than the calculated distance, so the server
+# doesn't load chunks the player can't see. Updates automatically when a player changes their video settings
+use-client-view-distance: false
 
 # Default view distance for anyone who joins the server (Must be between 2 and 32)
 default-distance: 32
@@ -23,48 +46,72 @@ max-distance: 32
 # Minimum view distance for anyone (Cannot be less than 2)
 min-distance: 2
 
-# Whether to save player view distance preferences to disk (defaults to true)
-# When disabled, players start fresh each session with default/LuckPerms settings
-save-player-data: true
-
-# Display a message when a player joins telling them what their view distance is set to
-# This message only sends if afkOnJoin is false
-display-msg-on-join: true
-
-# Display a message when a player joins telling them what their view distance is set to, when it is the default or maximum
-# This message only sends if the display-msg-on-join is true
-display-max-join-msg: false
-
-# Display a message when a player joins telling them what their view distance is set to and the max they can change it to
-# This message only sends if the player is not at their max and display-msg-on-join is true
-display-max-change-join-msg: true
-
 # If chunks loaded will be limited for AFK players
 afk-chunk-limiter: true
 
-# Whether players should be set to the afk limit on join until they first move
-afkOnJoin: false
+# Whether players should be set to the AFK limit on join until they first move
+afk-on-join: false
 
 # After how many seconds a player will be considered AFK
-afkTime: 60
+afk-time: 60
 
-# The view distance of an AFK player
-afkChunks: 2
+# The view distance of an AFK player (a player's view distance is never raised by going AFK)
+afk-chunks: 2
 
-# Whether players in spectator mode bypass AFK checks
-spectators-can-afk: true
+# Whether spectators bypass AFK chunk limiting
+afk-spectators: true
 
-# Use with caution: this is not fully supported by the paper api and may cause visual glitches
-zero-chunks-afk: false
+# Give AFK players a view distance of 0 instead of using afk-chunks
+# Caution: setting to true may cause unexpected glitches
+afk-void-world: false
 
-# Useful if you have different permission nodes for different worlds
-recalculate-vd-on-world-change: true
+# Display a message when a player joins telling them what their view distance is set to
+# This message only sends if afk-on-join is false
+msg-on-join: true
 
-# Whether a message should be sent on world change when view distance is at its max
-send-msg-on-world-change: false
+# Also display that message when the player's view distance is the default or maximum
+# This message only sends if msg-on-join is true
+msg-on-join-max: false
 
-# Whether a message is sent telling a player their view distance was reduced by dynamic mode
-send-dynamic-msgs: false
+# Display a message when a player joins telling them what their view distance is set to and the max they can change it to
+# This message only sends if the player is not at their max, is allowed to change it and msg-on-join is true
+msg-on-join-max-view: true
+
+# Whether to also send a message on world change when the player's view distance is already at its max
+msg-on-world-change: false
+
+# Whether to tell players when dynamic mode reduces their view distance
+msg-on-dynamic-mode: false
+
+# Recalculate view distance when a player changes world
+# Useful if you have different permission nodes for different worlds. Always on when world-independent is true
+world-change-recalculate-view: false
+
+# Save separate view distances for each world
+# Worlds without a saved view distance use the one saved while this was false, or the default
+world-independent: false
+
+# Whether to save player view distance preferences (defaults to true)
+# When disabled, players start fresh each session with default/LuckPerms settings
+# Restart the server after changing this
+save-player-data: true
+
+# Whether to suggest offline players when tab completing commands
+list-offline-players: false
+
+# Where player data is saved: sqlite or mysql (also works with MariaDB)
+# Restart the server after changing any of the storage settings
+storage-method: sqlite
+
+# SQLite file. Relative paths start in the plugin's folder and auto uses pvdc-data.db
+sqlite-file: auto
+
+# MySQL connection. The database must already exist
+db-host: localhost
+db-port: 3306
+db-database: pvdc
+db-username: user
+db-password: pass
 
 update-checker-enabled: true
 ```

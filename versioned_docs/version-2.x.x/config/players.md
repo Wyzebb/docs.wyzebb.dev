@@ -16,3 +16,4 @@ pingMode: false    # Whether ping mode is turned on for the player
 
 :::note
 chunksPing was removed the update after it was added as it wasn't needed. If your player files have this value, it will not do any harm.
+:::

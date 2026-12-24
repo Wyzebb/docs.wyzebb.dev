@@ -1,38 +1,60 @@
+---
+sidebar_position: 2
+---
+
 # Ping Mode
 
-:::tip[New Feature]
-Ping mode is new to PVDC. Feedback would be greatly appreciated!
-:::
+Ping mode lowers a player's view distance while their ping is high, so less chunk data is sent over a slow connection. It is turned on for each player separately.
 
-## What is ping mode?
+## Turn it on
 
-- Ping mode can be enabled/ disabled for each player.
-- When turned on, if the player has a ping above a value (defined in the config below), their view distance will be lowered from their maximum allowed by the value in the config.
-- The chunks are **reduced by** and not **set to** specific amounts so the ratio of view distance permissions and chunks set by other players is respected.
+1. Set `enabled: true` in `ping-mode.yml` and run `/pvdc reload`. This makes ping mode available on your server, but doesn't turn it on for anyone.
+2. Give players `pvdc.ping-mode-set-self` if you want them to be able to use it.
+3. Players use `/pvdc ping on`. Admins can use `/pvdc ping on <player>`, `/pvdc ping on *` or the [menu](../usage/menu.md).
 
-## When can it be used?
+The choice is saved for each player.
 
-- Ping mode can be used with or without **[dynamic mode](../modes/dynamic.md)**.
-- When used with dynamic mode, ping mode gets its maximum from the maximum allowed from dynamic mode. For more on priority, see **[priority](../getting-started/priority.md)**.
+## How it works
 
-## Default config file
+Every `interval`, PVDC checks the ping of each player with ping mode on and finds the largest reduction that applies. With the default settings:
 
-```yaml title="/PlayerViewDistanceController/ping-mode.yml"
+| Ping | Chunks taken away |
+| --- | --- |
+| Below 150 ms | 0 |
+| 150 to 299 ms | 2 |
+| 300 to 399 ms | 3 |
+| 400 ms or more | 5 |
+
+Chunks are taken away from what the player would normally have. If [dynamic mode](./dynamic.md) is on too, both reductions apply.
+
+## Settings
+
+- `enabled` is whether ping mode can be used at all.
+- `min` is the lowest view distance the mode will set.
+- `max` is the highest view distance a player can have while the mode is on for them.
+- `interval` is how often to check, in ticks. 20 ticks is 1 second.
+- `pings` lists the reductions as `ping: chunks`. Use whole numbers, and add as many as you like.
+
+```yaml title="plugins/PlayerViewDistanceController/ping-mode.yml"
+# Whether the ping command can be used at all. Use permissions to set who can use it! (dynamic mode enabled key does not work in the same way)
 enabled: false
 
 # Min and max values ping mode will set a player's view distance to (must be within the boundaries in config.yml)
 min: 2
 max: 32
 
-interval: 200  # (ticks)
+interval: 600  # (ticks)
 
 # Ping is checked every interval for players with the mode active and view distance is optimised as follows:
-# Players have their view distance reduced by the chunks specified from their max allowed view distance
+# Players have their view distance reduced by the chunks specified (never below min or above max)
 
 # Format:
 # {PING}: {CHUNKS}
 
 pings:
-  150: 1
-  300: 2
+  150: 2
+  300: 3
+  400: 5
 ```
+
+Players are told when their view distance goes down. Set `ping-optimised` to `"none"` in [`messages.yml`](../config/lang.md) to stop this.

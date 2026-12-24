@@ -6,4 +6,4 @@ sidebar_position: 2
 
 ### Why was it removed?
 - The reload command had no effect as it reloaded the main config file, but these values were never actually used.
-- This command will be added back in the future when it can be properly implemented, perhaps alongside a new config manager system.
+- `/pvdc reload` is back in v3.x.x and works properly. See **[how to update](../migrating/to-3.md)**. In v2.x.x, restart the server after changing the config.

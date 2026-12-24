@@ -45,8 +45,16 @@ const config: Config = {
             'classic',
             {
                 docs: {
+                    // PVDC has its own docs folder so that its versions don't affect docs for other plugins
+                    path: 'docs/pvdc',
+                    routeBasePath: 'docs/pvdc',
                     sidebarPath: './sidebars.ts',
-                    editUrl: 'https://github.com/wyzebb/docs.wyzebb.dev',
+                    editUrl: 'https://github.com/Wyzebb/docs.wyzebb.dev/edit/main/',
+                    lastVersion: 'current',
+                    versions: {
+                        current: { label: '3.x.x' },
+                        '2.x.x': { label: '2.x.x' },
+                    },
                 },
                 blog: false,
                 theme: {
@@ -97,6 +105,10 @@ const config: Config = {
                 {
                     href: 'https://github.com/wyzebb',
                     label: 'GitHub',
+                    position: 'right',
+                },
+                {
+                    type: 'docsVersionDropdown',
                     position: 'right',
                 },
             ],
@@ -167,7 +179,7 @@ const config: Config = {
             appId: "VNZKM6N07M",
             apiKey: "971127e0ed6a4325da9ae8b49dc4ca7a",
             indexName: "Wyzebb Plugins Docs",
-            contextualSearch: false,
+            contextualSearch: true, // Only search the version being viewed
             searchPagePath: 'search',
             insights: false,
         }

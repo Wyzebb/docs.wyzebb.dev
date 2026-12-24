@@ -4,15 +4,41 @@ sidebar_position: 1
 
 # LuckPerms
 
-PVDC hooks into LuckPerms for permissions. It is not required but extends the functionality and is recommended!
+[LuckPerms](https://luckperms.net) lets you give groups and players different maximum view distances. PVDC works without it, but `pvdc.maxdistance` limits don't.
 
-For offline players, their max VD not including context-specific nodes will be used.
+## Setting a limit
 
-### Node Changes
-- PVDC detects LuckPerms node changes and will recalculate view distance for potentially affected players when a `pvdc` node is changed, added, removed or a user is promoted or demoted.
+```
+/lp group default permission set pvdc.maxdistance.8 true
+/lp group vip permission set pvdc.maxdistance.16 true
+/lp user Steve permission set pvdc.maxdistance.24 true
+```
 
-### World Context
-- PVDC now takes LuckPerms world context into account when calculating view distance. View distances for specific worlds will always be preferred over general nodes.
-- You can enable/ disable VD recalculation on world change by changing `recalculate-vd-on-world-change` in **[config.yml](../config/config.yml.md)**.
+Players online are updated about a second and a half after you change something.
 
-Learn about available permission nodes **[here](../usage/permissions.md)**!
+A limit isn't a view distance. A player with a limit of 16 who has chosen 10 still gets 10.
+
+## When a player has more than one limit
+
+- **The highest one is used**, including limits from every group they inherit. Group weight doesn't matter.
+- **Limits for the player's current world come first.** They replace the normal limit, even if they are lower.
+- Limits set to `false` are ignored.
+- Players with `pvdc.bypass-maxdistance` have no limit.
+
+:::tip[Giving someone a lower limit than their group]
+Adding a lower `pvdc.maxdistance` to the player doesn't work, because the group's higher one is used. Set an admin override with `/pvdc set <chunks> <player>` instead.
+:::
+
+## Limits for each world
+
+```
+/lp group default permission set pvdc.maxdistance.6 true world=world_nether
+```
+
+Turn on `world-change-recalculate-view` in [`config.yml`](../config/config.yml.md) so that players are updated when they change world. See [Per-World View Distances](../usage/per-world.md).
+
+## Offline players
+
+`/pvdc get` and `/pvdc info` work out the limit for offline players too, but leave out limits for specific worlds and `pvdc.bypass-maxdistance`.
+
+See [Permissions](../usage/permissions.md) for everything else you can set.

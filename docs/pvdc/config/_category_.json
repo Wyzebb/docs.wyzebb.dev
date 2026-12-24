@@ -1,9 +1,9 @@
 {
     "label": "Configuration",
-    "position": 6,
+    "position": 4,
     "link": {
         "type": "generated-index",
-        "description": "PVDC Configuration options"
+        "description": "Every setting and message, and where player data is stored."
     },
     "collapsed": false
 }

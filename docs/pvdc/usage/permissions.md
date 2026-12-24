@@ -1,43 +1,57 @@
 ---
-sidebar_position: 4
+sidebar_position: 2
 ---
 
 # Permissions
 
-## Default Permissions
+You can use any permissions plugin, except that `pvdc.maxdistance.<chunks>` needs [LuckPerms](../integrations/luckperms.md).
 
-All permissions are granted to ops by default, except:
-- `All three bypass permissions` are off for all so new users can test the plugin without any confusion.
-- `pvdc.get-self` is granted to all players by default
+## Commands
 
+| Permission | Allows | Default |
+| --- | --- | --- |
+| `pvdc.set-self` | Setting your own view distance | Ops |
+| `pvdc.set-others` | Overriding other players' view distances, and using `/pvdc menu` | Ops |
+| `pvdc.get-self` | `/pvdc get` for yourself | Everyone |
+| `pvdc.get-others` | `/pvdc get` for other players | Ops |
+| `pvdc.reset-self` | `/pvdc reset` for yourself | Ops |
+| `pvdc.reset-others` | `/pvdc reset` for other players, and the reset button in the menu | Ops |
+| `pvdc.info-self` | `/pvdc info` for yourself | Ops |
+| `pvdc.info-others` | `/pvdc info` for other players | Ops |
+| `pvdc.ping-mode-set-self` | Changing your own ping mode | Ops |
+| `pvdc.ping-mode-set-others` | Changing or viewing other players' ping mode | Ops |
+| `pvdc.dynamic-mode-set` | Changing or viewing dynamic mode | Ops |
+| `pvdc.db-view` | `/pvdc db` for any player | Ops |
+| `pvdc.reload` | `/pvdc reload` | Ops |
 
-## Permission Nodes
+`/pvdc help` and `/pvdc ping info` for yourself don't need a permission. Using `*` for everyone needs the same permission as using another player's name.
 
-### Setting
-- Set your own view distance: `pvdc.set-self`
-- Set the view distance of other players: `pvdc.set-others`
-- Set view distance of all online players: `pvdc.setonline`
+:::warning
+`pvdc.reset-self` also removes an admin override, so a player with it can undo a view distance that you set for them.
+:::
 
-### Getting
-- Get your own view distance: `pvdc.get-self`
-- Get the view distance of another player: `pvdc.get-others`
+## Limits
 
-### Setting Max View Distance
-`Using this permission node means if players have permission to change their view distances, they can only do so in keeping with this limit`
-- Permission-based max view distance via LuckPerms: `pvdc.maxdistance.<chunks>`
-- Bypass any maxdistance permissions assigned to you: `pvdc.bypass-maxdistance`
+| Permission | What it does |
+| --- | --- |
+| `pvdc.maxdistance.<chunks>` | The highest view distance a player can have, such as `pvdc.maxdistance.12`. Needs LuckPerms |
 
-### Setting Max View Distance
-- Reset your view distance data including ping mode being turned off and view distance set to the max (or the max allowed by LuckPerms permissions if installed!): `pvdc.reset-self`
-- Reset another player's view distance data including ping mode being turned off and view distance set to the max (or the max allowed by LuckPerms permissions if installed!): `pvdc.reset-others`
+There is no limit by default other than `max-distance`. Admin overrides can go above it. See [LuckPerms](../integrations/luckperms.md) for how limits combine.
 
-### Dynamic Mode
-- Toggle dynamic mode for the server: `pvdc.dynamic-mode-set`
-- Bypass dynamic mode changing your view distance: `pvdc.dynamic-mode-bypass`
+## Bypasses
 
-### Ping Mode
-- Toggle your ping mode: `pvdc.ping-mode-set-self`
-- Toggle other player ping modes: `pvdc.ping-mode-set-others`
+| Permission | What it does | Default |
+| --- | --- | --- |
+| `pvdc.bypass-maxdistance` | Ignores `pvdc.maxdistance` limits | Nobody |
+| `pvdc.bypass-afk` | Stops AFK limiting | Nobody |
+| `pvdc.dynamic-mode-bypass` | Stops dynamic mode lowering your view distance | Nobody |
 
-### AFK Bypass
-- Bypass afk checks: `pvdc.bypass-afk`
+Ops don't have these by default, so that you can test each feature yourself.
+
+:::tip[If a feature doesn't work on you]
+Giving yourself `*` in LuckPerms includes the bypass permissions. Set the ones you don't want to `false`:
+
+```
+/lp user <you> permission set pvdc.bypass-afk false
+```
+:::

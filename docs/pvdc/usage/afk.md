@@ -1,41 +1,61 @@
-# AFK System
+---
+sidebar_position: 4
+---
 
-:::tip[New Feature]
-The afkOnJoin option is a new feature
-:::
+# AFK Limiting
 
-### How to Use
-- After an amount of time (defined in **[config.yml](../config/config.yml.md)**), a player will be considered AFK and their view distance will be restricted.
-- Restriction view distance and the time taken for a player considered to be AFK are configurable.
-- The bypass permission `pvdc.bypass-afk` can be used to stop a player's view distance being restricted when AFK.
-- Players in spectator mode can bypass AFK checks (configurable)
+Players who are AFK don't need many chunks. PVDC lowers their view distance until they come back, which saves the server from loading and ticking chunks for them. This is on by default.
 
-- `afkOnJoin` sets players to AFK immediately when they join until they first move.
-- `zero-chunks-afk` stops AFK players seeing ANYTHING. It will look like they are in a void world. This will not work in all server setups! Use with caution as it is not supported by the Paper API.
+## How it works
 
-### Use Cases
-- This stop AFK players loading more chunk and entity data than they need and making the server lag.
-- This could also be used to combat automatic farm AFKing.
-- The `afkOnJoin` option could even be used to combat bots.
+1. A player who does nothing for `afk-time` seconds becomes AFK.
+2. Their view distance is lowered to `afk-chunks`. It is never raised.
+3. As soon as they do something, it goes back to normal.
 
-### AFK Config Default Options
+Moving, looking around, clicking and riding a moving vehicle all count as doing something. Chatting and using commands don't.
 
-```yaml title="/PlayerViewDistanceController/config.yml"
+## Who isn't affected
+
+- Players with `pvdc.bypass-afk`
+- Spectators, unless you set `afk-spectators` to `false`
+
+## Settings
+
+```yaml title="plugins/PlayerViewDistanceController/config.yml"
 # If chunks loaded will be limited for AFK players
 afk-chunk-limiter: true
 
-# Whether players should be set to the afk limit on join until they first move
-afkOnJoin: false
+# Whether players should be set to the AFK limit on join until they first move
+afk-on-join: false
 
 # After how many seconds a player will be considered AFK
-afkTime: 60
+afk-time: 60
 
-# The view distance of an AFK player
-afkChunks: 2
+# The view distance of an AFK player (a player's view distance is never raised by going AFK)
+afk-chunks: 2
 
-# Whether players in spectator mode bypass AFK checks
-spectators-can-afk: true
+# Whether spectators bypass AFK chunk limiting
+afk-spectators: true
 
-# Use with caution: this is not fully supported by the paper api and may cause visual glitches
-zero-chunks-afk: false
+# Give AFK players a view distance of 0 instead of using afk-chunks
+# Caution: setting to true may cause unexpected glitches
+afk-void-world: false
 ```
+
+`afk-chunks` can't take a player below `min-distance`.
+
+### AFK farms
+
+By default, [simulation distance](../faqs/sim_distance.md) goes down with view distance, so farms further away than `afk-chunks` stop working while a player is AFK. If you don't want that, raise `afk-chunks` or turn off `sync-simulation-distance`.
+
+### `afk-on-join`
+
+Players start AFK when they join and get their normal view distance once they move. This stops bots and idle players from loading many chunks. Join messages aren't sent while this is on.
+
+### `afk-void-world`
+
+AFK players aren't sent any chunks, so the world looks empty to them. The server still keeps 2 chunks loaded around each player, which is the lowest it supports. This can cause visual glitches, so test it first.
+
+## Messages
+
+Change `afk` and `afk-return` in [`messages.yml`](../config/lang.md), or set them to `"none"` to turn them off.

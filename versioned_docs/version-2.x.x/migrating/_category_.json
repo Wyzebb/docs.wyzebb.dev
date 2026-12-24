@@ -1,0 +1,8 @@
+{
+    "label": "Migrating Versions",
+    "position": 9,
+    "link": {
+        "type": "generated-index",
+        "description": "Guides for updating to v2.x.x from older versions, and from v2.x.x to v3.x.x."
+    }
+}

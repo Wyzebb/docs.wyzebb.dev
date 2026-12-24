@@ -1,0 +1,116 @@
+## How to update
+
+1. Stop the server.
+2. Back up the whole `plugins/PlayerViewDistanceController/` folder.
+3. Replace the 2.x JAR with the 3.x.x one. Only keep one of them in `plugins/`.
+4. Start the server and check the console for errors.
+5. Update your [commands and permissions](#commands-and-permissions), as PVDC can't change those for you.
+
+The first start may take a few seconds longer if you have thousands of players.
+
+:::warning[Update from 2.3.3]
+If you use an older version, update to 2.3.3 and start the server once first. Automatic updating to 3.x.x has only been tested from 2.3.3.
+:::
+
+## What is moved for you
+
+| 2.x.x | 3.x.x |
+| --- | --- |
+| Settings in `config.yml` | Moved to their new names. The old file is kept as `config-2.x-backup.yml` |
+| The file in `lang/` chosen by `language` | Copied to `messages.yml`. Messages that are new in 3.x.x are added in English |
+| `players/` folder | Imported into a database, then renamed to `players-imported/` |
+| `ping-mode.yml` and `dynamic-mode.yml` | Your settings are kept |
+
+You can delete `config-2.x-backup.yml`, `lang/` and `players-imported/` once you're happy that everything works.
+
+## Commands and permissions
+
+| 2.x.x | 3.x.x |
+| --- | --- |
+| `/pvdc setonline <chunks>` | `/pvdc set <chunks> *` |
+| `pvdc.setonline` | `pvdc.set-others` |
+
+Replace the old command in any scripts, menus or scheduled tasks. **`pvdc.set-others` is a wider permission than `pvdc.setonline`**: it also allows changing one player's view distance and opening the menu.
+
+These commands are new, and only ops can use them by default:
+
+| Command | Permission |
+| --- | --- |
+| `/pvdc info` | `pvdc.info-self` and `pvdc.info-others` |
+| `/pvdc menu` | `pvdc.set-others` |
+| `/pvdc db` | `pvdc.db-view` |
+| `/pvdc reload` | `pvdc.reload` |
+
+`get`, `reset`, `info`, `db`, `set` and `ping` also accept `*` as the player, which means everyone online.
+
+## What works differently
+
+### Admin overrides stay until they are removed
+
+This is the change you're most likely to notice.
+
+- **2.x.x**: if an admin set a player's view distance, the player could replace it with `/pvdc <chunks>`.
+- **3.x.x**: the admin's value stays in charge. The player's own choice is saved, but is only used once the override is removed with `/pvdc reset <player>` or in `/pvdc menu`.
+
+Values set by admins in 2.x.x are imported as overrides. Run `/pvdc reset <player>` for anyone who should be able to choose again.
+
+### Performance modes only lower view distance
+
+In 2.x.x, dynamic mode and ping mode ignored a player's own choice and could raise their view distance. In 3.x.x they reduce whatever the player would otherwise have. Both can apply to the same player.
+
+### Player data is in a database
+
+There is no longer a file for each player. PVDC uses SQLite, which needs no setup, or MySQL. Use commands or the menu to change data instead of editing files. See [Player Data and Storage](/docs/pvdc/config/storage).
+
+### Messages are in one file
+
+The `language` setting and `lang/` folder are gone, and all messages are in `messages.yml`. The Russian and Chinese files are no longer included, but if you were using one, it is kept.
+
+The keys have changed slightly too: `messages.join` is now `join`, and `commands.get` is now `get-cmd-description`.
+
+### Tab completion
+
+2.x.x always suggested everyone who had ever joined. 3.x.x only suggests online players unless you turn on `list-offline-players`. Offline names still work if you type them. Commands that a player can't use are hidden.
+
+### LuckPerms limits
+
+- Changing a group's limit, or the groups a player is in, now updates everyone affected.
+- Limits set to `false` are ignored.
+- All LuckPerms contexts are respected, not just `world`.
+
+## Renamed settings
+
+You only need this table if you manage `config.yml` yourself, for example with a deployment script.
+
+| 2.x.x | 3.x.x |
+| --- | --- |
+| `colour` | `prefix` and `info-color` |
+| `success-colour` | `success-color` (colour only) |
+| `error-colour` | `error-color` (colour only) |
+| `display-msg-on-join` | `msg-on-join` |
+| `display-max-join-msg` | `msg-on-join-max` |
+| `display-max-change-join-msg` | `msg-on-join-max-view` |
+| `send-msg-on-world-change` | `msg-on-world-change` |
+| `send-dynamic-msgs` | `msg-on-dynamic-mode` |
+| `afkOnJoin` | `afk-on-join` |
+| `afkTime` | `afk-time` |
+| `afkChunks` | `afk-chunks` |
+| `spectators-can-afk` | `afk-spectators` |
+| `zero-chunks-afk` | `afk-void-world` |
+| `recalculate-vd-on-world-change` | `world-change-recalculate-view` (now `false` on new installs) |
+| `language` | Removed |
+
+Settings that aren't listed kept their names.
+
+## New features to try
+
+- [`/pvdc menu`](/docs/pvdc/usage/menu) for managing online players without commands
+- [`/pvdc info`](/docs/pvdc/usage/commands#info) for finding out why a player has the view distance they do
+- [A separate view distance for each world](/docs/pvdc/usage/per-world)
+- [`use-client-view-distance`](/docs/pvdc/config/config.yml), which avoids loading chunks that a player's video settings hide
+- [MySQL storage](/docs/pvdc/config/storage#mysql)
+- [An API and events](/docs/pvdc/developers/api) for other plugins
+
+## Going back to 2.x.x
+
+2.x.x can't read the 3.x.x settings or database. Stop the server, delete the `plugins/PlayerViewDistanceController/` folder, restore your backup and put the 2.x JAR back. Changes made since you updated will be lost.

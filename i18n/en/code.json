@@ -1,0 +1,10 @@
+{
+    "theme.docs.versions.unmaintainedVersionLabel": {
+        "message": "You are reading the docs for PVDC {versionLabel}, which is an older version.",
+        "description": "Shown at the top of the docs for older versions. The default text says {siteTitle} instead of PVDC"
+    },
+    "theme.docs.versions.latestVersionSuggestionLabel": {
+        "message": "The docs for {versionLabel} are here: {latestVersionLink}.",
+        "description": "Links from an older version's docs to the newest ones"
+    }
+}

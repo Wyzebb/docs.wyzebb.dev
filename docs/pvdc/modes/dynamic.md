@@ -1,23 +1,40 @@
+---
+sidebar_position: 1
+---
+
 # Dynamic Mode
 
-:::tip[New Feature]
-Dynamic mode is new to PVDC. Feedback would be greatly appreciated!
-:::
+Dynamic mode lowers everyone's view distance while the server is struggling, and raises it again when things calm down.
 
-## What is dynamic mode?
+It uses **MSPT**, the average time the server takes to run one tick. A server needs to stay below 50 MSPT to run at the full 20 ticks per second.
 
-- Dynamic mode is a server-wide mode that optimises view distance of all players (except those who bypass with `pvdc.dynamic-mode-bypass`).
-- It does it based on server MSPT and you can define the MSPT thresholds and how much view distances are reduced by in the config file `dynamic-mode.yml`.
-- The chunks are **reduced by** and not **set to** specific amounts so the ratio of view distance permissions and chunks set by other players is respected.
+## Turn it on
 
-## When can it be used?
+Run `/pvdc dynamic on`, or set `enabled: true` in `dynamic-mode.yml` and run `/pvdc reload`. Both are remembered after a restart. It needs `pvdc.dynamic-mode-set`.
 
-- Dynamic mode can be used with or without **[ping mode](./ping.md)**.
-- It is recommended that you use it and is only not enabled by default to avoid confusion for new users.
+## How it works
 
-## Default config file for dynamic mode
+Every `interval`, PVDC checks the MSPT and finds the largest reduction that applies. With the default settings:
 
-```yaml title="/PlayerViewDistanceController/dynamic-mode.yml"
+| MSPT | Chunks taken away |
+| --- | --- |
+| Below 45 | 0 |
+| 45 to 50 | 1 |
+| 50 to 55 | 2 |
+| 55 or more | 4 |
+
+Chunks are taken away from what each player would normally have, so players with higher limits still see further than others. It never raises a view distance.
+
+Players with `pvdc.dynamic-mode-bypass` aren't affected.
+
+## Settings
+
+- `min` is the lowest view distance the mode will set.
+- `max` is the highest view distance a player can have while the mode is on for them.
+- `interval` is how often to check, in ticks. 20 ticks is 1 second.
+- `mspt` lists the reductions as `MSPT: chunks`. Use whole numbers, and add as many as you like.
+
+```yaml title="plugins/PlayerViewDistanceController/dynamic-mode.yml"
 # Whether dynamic mode is activated on the server (ping mode enabled key does not work in the same way)
 enabled: false
 
@@ -28,7 +45,7 @@ max: 32
 interval: 1200  # (ticks)
 
 # MSPT is checked every interval and view distance is optimised as follows:
-# All players have their view distance reduced by the chunks specified from their max allowed view distance
+# All players have their view distance reduced by the chunks specified (never below min or above max)
 # Permission node 'pvdc.dynamic-mode-bypass' bypasses this.
 
 # Format:
@@ -39,3 +56,9 @@ mspt:
   50: 2
   55: 4
 ```
+
+To tell players when their view distance goes down, turn on `msg-on-dynamic-mode` in [`config.yml`](../config/config.yml.md).
+
+:::note[Folia]
+Folia ticks each region separately and may not have an MSPT for the whole server. If it doesn't, dynamic mode won't take any chunks away.
+:::
