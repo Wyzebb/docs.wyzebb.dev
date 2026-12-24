@@ -40,7 +40,7 @@ Player data is loaded when a player joins and kept in memory until they leave. C
 
 ## Switching between SQLite and MySQL
 
-Data isn't copied when you change `storage-method`.
+Data isn't copied when you change `storage-method`. Back up `plugins/PlayerViewDistanceController/`, and your MySQL database if you use one, before you switch.
 
 If you're updating from 2.x.x and want to use MySQL, start the server once to create the new settings. Then stop it, set up MySQL as above, rename `players-imported` back to `players` and start it again. The 2.x.x data is imported into MySQL.
 
